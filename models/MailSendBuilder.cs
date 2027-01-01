@@ -33,7 +33,8 @@ public class MailSendBuilder
             ContentType = "image/png",
             ContentBytes = qrCode,
             ContentId = "qrcode",
-            Name = "Einzahlungschein.png"
+            Name = "Einzahlungschein.png",
+            IsInline = true
         });
         return this;
     }

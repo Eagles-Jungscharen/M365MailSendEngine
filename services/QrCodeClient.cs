@@ -11,6 +11,7 @@ public class QrCodeClient(HttpClient client) {
         var payload = JsonSerializer.Serialize(inputBill);
         HttpContent content = new StringContent(payload,Encoding.UTF8, "application/json");
         HttpResponseMessage response = await _client.PostAsync("api/GenerateQRBill?png=1", content);
+        response.EnsureSuccessStatusCode();
         return await response.Content.ReadAsByteArrayAsync();;
     }
 
