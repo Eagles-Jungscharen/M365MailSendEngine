@@ -1,9 +1,9 @@
 using Azure.Identity;
-using EaglesJungscharen.Azure.MailSender.Models;
+using EaglesJungscharen.Azure.Mailsender.Models;
 using Microsoft.Graph;
 using Microsoft.Graph.Users.Item.SendMail;
 
-namespace Eagels.MailSender.Services;
+namespace EaglesJungscharen.Azure.Mailsender.Services;
 
 public class MailSendClient (GraphServiceClient graphClient)
 {

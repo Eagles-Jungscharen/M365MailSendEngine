@@ -9,6 +9,7 @@ Mailversand-Engine auf Azure Functions. Die Verarbeitung wird über Einträge in
 - Für jeden Eintrag wird die passende Mail-Definition über den MailKey geladen.
 - Attachments werden aus dem SharePoint-Drive geladen (Ordnername = MailKey).
 - Nach erfolgreichem Versand wird der Status auf `Sent` gesetzt.
+- Bei Fehlern pro Eintrag wird der Status auf `Error` gesetzt und die Fehlerinformation in `errorInformation` geschrieben.
 
 ## Voraussetzungen
 
@@ -30,6 +31,19 @@ Admin Consent ist erforderlich.
 
 - HTTP-Endpunkt, der `POST api/GenerateQRBill?png=1` akzeptiert
 - Authentifizierung über Header `x-functions-key`
+
+### 4) Erforderliche App Settings
+
+Die Function startet nur, wenn alle folgenden Settings gesetzt sind:
+
+- `tenantId`
+- `applicationId`
+- `applicationSecret`
+- `siteId`
+- `definitionListId`
+- `incomingMailListId`
+- `qrCodeUrl`
+- `qrCodeSecret`
 
 ## Infrastruktur-Deployment (Bicep)
 
@@ -69,7 +83,8 @@ Wichtig: Es werden interne Feldnamen verwendet. Diese müssen exakt so existiere
 - `town`
 - `additinonalinfos` (Hinweis: Schreibweise ist aktuell absichtlich so im Code)
 - `countrycode`
-- `status` (`Draft`/`Sent`)
+- `status` (`Draft`/`Sent`/`Error`)
+- `errorInformation` (wird bei Fehlern gesetzt)
 - `amount`
 - `currency`
 - `infotext`

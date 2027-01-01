@@ -1,6 +1,5 @@
 
 using Azure.Identity;
-using Eagels.MailSender.Services;
 using EaglesJungscharen.Azure.Mailsender.Models;
 using EaglesJungscharen.Azure.Mailsender.Services;
 using Microsoft.Azure.Functions.Worker;
@@ -13,20 +12,28 @@ var builder = FunctionsApplication.CreateBuilder(args);
 
 builder.ConfigureFunctionsWebApplication();
 
-string tenantId = System.Environment.GetEnvironmentVariable("tenantId", System.EnvironmentVariableTarget.Process);
-string applicationId = System.Environment.GetEnvironmentVariable("applicationId", System.EnvironmentVariableTarget.Process);
-string applicationSecret = System.Environment.GetEnvironmentVariable("applicationSecret", System.EnvironmentVariableTarget.Process);
-string siteId = System.Environment.GetEnvironmentVariable("siteId", System.EnvironmentVariableTarget.Process);
-string definitionListId = System.Environment.GetEnvironmentVariable("definitionListId", System.EnvironmentVariableTarget.Process);
-string incomingMailListId = System.Environment.GetEnvironmentVariable("incomingMailListId", System.EnvironmentVariableTarget.Process);
-string qrCodeUrl = System.Environment.GetEnvironmentVariable("qrCodeUrl", System.EnvironmentVariableTarget.Process);
-string qrCodeSecret = System.Environment.GetEnvironmentVariable("qrCodeSecret", System.EnvironmentVariableTarget.Process);
+string tenantId = builder.Configuration["tenantId"]
+    ?? throw new InvalidOperationException("Missing tenantId");
+string applicationId = builder.Configuration["applicationId"]
+    ?? throw new InvalidOperationException("Missing applicationId");
+string applicationSecret = builder.Configuration["applicationSecret"]
+    ?? throw new InvalidOperationException("Missing applicationSecret");
+string siteId = builder.Configuration["siteId"]
+    ?? throw new InvalidOperationException("Missing siteId");
+string definitionListId = builder.Configuration["definitionListId"]
+    ?? throw new InvalidOperationException("Missing definitionListId");
+string incomingMailListId = builder.Configuration["incomingMailListId"]
+    ?? throw new InvalidOperationException("Missing incomingMailListId");
+string qrCodeUrl = builder.Configuration["qrCodeUrl"]
+    ?? throw new InvalidOperationException("Missing qrCodeUrl");
+string qrCodeSecret = builder.Configuration["qrCodeSecret"]
+    ?? throw new InvalidOperationException("Missing qrCodeSecret");
 
 builder.Services.AddOptions<SharePointConfiguration>().Configure(o =>
 {
-    o.DefinitionListId = definitionListId!;
-    o.IncomingMailListId = incomingMailListId!;
-    o.SiteId = siteId!;
+    o.DefinitionListId = definitionListId;
+    o.IncomingMailListId = incomingMailListId;
+    o.SiteId = siteId;
 });
 
 builder.Services
