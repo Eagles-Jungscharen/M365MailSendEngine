@@ -1,6 +1,6 @@
 using Microsoft.Graph.Models;
 
-namespace EaglesJungscharen.Azure.MailSender.Models;
+namespace EaglesJungscharen.Azure.Mailsender.Models;
 
 public class MailSendBuilder
 {
@@ -81,7 +81,7 @@ public class MailSendBuilder
             ToRecipients = [new() {
                     EmailAddress = new EmailAddress
                     {
-                        Address = _sendTo
+                        Address = _sendTo?.Trim()
                     }
                 }]
         };

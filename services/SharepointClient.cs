@@ -1,4 +1,3 @@
-using Azure.Identity;
 using Microsoft.Graph;
 using Microsoft.Extensions.Logging;
 using EaglesJungscharen.Azure.Mailsender.Models;
@@ -11,7 +10,7 @@ namespace EaglesJungscharen.Azure.Mailsender.Services;
 
 public class SharepointClient(ILogger<SharepointClient> logger, GraphServiceClient client, IOptions<SharePointConfiguration> options)
 {
-    private GraphServiceClient _graphClient = client;
+    private readonly GraphServiceClient _graphClient = client;
     private readonly string _siteId = options.Value.SiteId;
     private readonly string _definitionListId = options.Value.DefinitionListId;
     private readonly string _incomingMailListId = options.Value.IncomingMailListId;
@@ -21,7 +20,7 @@ public class SharepointClient(ILogger<SharepointClient> logger, GraphServiceClie
     {
         var response = await _graphClient.Sites[this._siteId].Lists[this._incomingMailListId].Items.GetAsync(config =>
         {
-            config.QueryParameters.Expand = new[] { "fields" };
+            config.QueryParameters.Expand = ["fields"];
             config.QueryParameters.Filter = "fields/status eq 'Draft'";
         });
         var items = response?.Value ?? [];
@@ -104,5 +103,18 @@ public class SharepointClient(ILogger<SharepointClient> logger, GraphServiceClie
             }
         }
         return attachments;
+    }
+
+    public async Task UpdateMailAsFailed(string id, string errorMessage)
+    {
+       var fieldValueSet = new FieldValueSet
+        {
+            AdditionalData = new Dictionary<string, object>()
+            {
+                {"status", "Error"},
+                {"errorInformation", errorMessage}
+            }
+        };
+        await _graphClient.Sites[this._siteId].Lists[this._incomingMailListId].Items[id].Fields.PatchAsync(fieldValueSet);
     }
 }
